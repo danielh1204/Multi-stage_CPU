@@ -1,19 +1,16 @@
-/***************************************************
-Student Name: 
-Student ID: 
-***************************************************/
+`timescale 1ns / 1ps
 
-`timescale 1ns/1ps
-
-module MUX_2to1(
-	input  [31:0] data0_i,       
-	input  [31:0] data1_i,
-	input         select_i,
-	output [31:0] data_o
-    );			   
-
-/* Write your code HERE */
-
-
-endmodule      
-          
+module mux_2to1(
+    output reg [31:0] out,
+    input [31:0] in0,
+    input [31:0] in1,
+	 input op
+    );
+	always @(*) begin
+		case(op)
+		1'b0: out = in0;
+		1'b1: out = in1;
+		endcase
+	end
+	
+endmodule
